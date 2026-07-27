@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Auto d'Epoca</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Quiz Auto d'Epoca</h1>
+        <p>Fotografie reali e modelli storici filtrati.</p>
+      </div>
+      <button id="new-game" class="primary" type="button">Nuova partita</button>
+    </header>
+
+    <section class="card settings">
+      <label>
+        Numero di domande
+        <select id="question-count">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="15">15</option>
+          <option value="20">20</option>
+        </select>
+      </label>
+
+      <label>
+        Anno massimo
+        <select id="max-year">
+          <option value="1940">1940</option>
+          <option value="1960">1960</option>
+          <option value="1980">1980</option>
+          <option value="2000" selected>2000</option>
+        </select>
+      </label>
+
+      <label>
+        Tipo di domanda
+        <select id="question-mode">
+          <option value="mixed" selected>Misto</option>
+          <option value="model">Modello esatto</option>
+          <option value="make">Marca</option>
+          <option value="year">Anno</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="card quiz" aria-live="polite">
+      <div class="status">
+        <span id="progress">Domanda 0 di 0</span>
+        <span id="database">Auto validate: 0</span>
+        <span id="score">Punteggio: 0</span>
+      </div>
+
+      <div class="image-box">
+        <img id="car-image" alt="" hidden>
+        <div id="loading">Premi “Nuova partita” per iniziare.</div>
+      </div>
+
+      <p id="photo-credit" class="credit"></p>
+      <h2 id="question">Pronto?</h2>
+      <div id="answers" class="answers"></div>
+      <div id="feedback" class="feedback"></div>
+
+      <div class="controls">
+        <button id="next-question" class="primary" type="button" hidden>
+          Prossima domanda
+        </button>
+        <button id="skip-question" type="button" hidden>
+          Salta fotografia
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
